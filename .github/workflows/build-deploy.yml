@@ -54,4 +54,4 @@ jobs:
           echo "${{ secrets.HOSTINGER_SSH_KEY }}" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           echo "${{ secrets.HOSTINGER_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
-          rsync -az --delete -e "ssh -p 65002" ./dist/             u364198869@82.29.163.56:domains/gkfmadurai.in/public_html/
+          rsync -az --delete --exclude=/hospital/ --exclude=/.well-known/ -e "ssh -p 65002" ./dist/             u364198869@82.29.163.56:domains/gkfmadurai.in/public_html/
