@@ -1,0 +1,1 @@
+import{j as e}from"./vendor-framer-D_k9zuXq.js";function u({desktopSrc:r,alt:t,className:i="",loading:o="lazy",fetchpriority:s="auto"}){return e.jsx("img",{src:r,alt:t,className:i,loading:o,fetchPriority:s})}export{u as R};
