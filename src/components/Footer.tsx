@@ -563,7 +563,7 @@ export function Footer() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <h4 className="text-lg mb-6 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-              Contact Info
+              Contact Info : 98
             </h4>
             <div className="space-y-4">
               {[
