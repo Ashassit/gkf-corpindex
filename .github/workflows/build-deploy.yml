@@ -1,8 +1,8 @@
 name: Build site for Hostinger
 
 # Hostinger's Git deploy only copies files, it does not build.
-# This builds the Vite site and puts the ready files in the `deploy` branch.
-# Hostinger (Advanced -> GIT) pulls the `deploy` branch into public_html.
+# This builds the Vite site, keeps a copy in the `deploy` branch, and
+# uploads it to Hostinger public_html over SSH (key: hPanel SSH key 'gkf-deploy').
 
 on:
   push:
@@ -47,3 +47,11 @@ jobs:
           publish_dir: ./dist
           force_orphan: true
           commit_message: "Built site from ${{ github.sha }}"
+
+      - name: Upload to Hostinger (public_html)
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.HOSTINGER_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.HOSTINGER_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          rsync -az --delete -e "ssh -p 65002" ./dist/             u364198869@82.29.163.56:domains/gkfmadurai.in/public_html/
